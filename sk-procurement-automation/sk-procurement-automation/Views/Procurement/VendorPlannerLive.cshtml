@@ -1,0 +1,27 @@
+﻿<div class="text-center mb-4">
+    <h2 class="fw-bold text-success">🤖 AI Procurement Assistant</h2>
+    <p class="text-muted">Streamline your procurement workflow with smart automation</p>
+</div>
+
+<h2>Vendor Selection Planner (Live)</h2>
+<div id="plannerStatus">
+    Loading...
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    function pollStatus() {
+        $.get("/Procurement/GetPlannerStatus", function (data) {
+            $("#plannerStatus").html(data);
+            attachCollapsibles(); // Rebind collapsible logic
+        });
+    }
+
+    $(document).ready(function () {
+        pollStatus();
+        $.get("/Procurement/VendorPlannerProgress");
+        setInterval(pollStatus, 2000);
+    });
+</script>

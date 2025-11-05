@@ -416,3 +416,5 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+/sk-procurement-automation/sk-procurement-automation/appsettings.Development.json
+/sk-procurement-automation/sk-procurement-automation/appsettings.json

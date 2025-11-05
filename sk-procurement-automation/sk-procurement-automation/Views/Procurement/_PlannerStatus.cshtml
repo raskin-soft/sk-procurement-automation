@@ -1,0 +1,148 @@
+﻿@model PlannerProgressModel
+
+<style>
+    .collapsible {
+        background-color: #f1f1f1;
+        color: #333;
+        cursor: pointer;
+        padding: 12px;
+        width: 100%;
+        border: none;
+        text-align: left;
+        outline: none;
+        font-size: 16px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+        .active, .collapsible:hover {
+            background-color: #ddd;
+        }
+
+    .content {
+        padding: 10px 15px;
+        display: none;
+        overflow: hidden;
+        background-color: #fafafa;
+        border-left: 3px solid #007bff;
+    }
+
+    pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+</style>
+
+<div class="alert alert-primary d-flex align-items-center shadow-sm" role="alert" style="font-size: 1.1rem;">
+    @if (Model.Step < 6)
+    {
+        <div class="spinner-grow text-info me-3" role="status" style="width: 1.5rem; height: 1.5rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    }
+    <div>
+        <strong>Status:</strong> <span id="plannerStatusText">@Model.Status</span>
+    </div>
+</div>
+
+
+@if (Model.Step < 6)
+{
+    <div id="plannerLoader" class="text-center my-3">
+        <div class="spinner-border text-primary" role="status" style="width: 2.5rem; height: 2.5rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <div class="mt-2 text-muted">Processing steps, please wait...</div>
+    </div>
+}
+
+
+
+@if (Model.Step >= 1 && Model.Result != null)
+{
+    <button type="button" class="collapsible">📄 RFQ Document</button>
+    <div class="content">
+        <pre>@Model.Result.RFQDocument</pre>
+    </div>
+}
+
+@if (Model.Step >= 2 && Model.Result != null)
+{
+    <button type="button" class="collapsible">📦 Vendor Proposals</button>
+    <div class="content">
+        <ul>
+            @foreach (var proposal in Model.Result.Proposals)
+            {
+                <li><strong>@proposal.Key</strong><br /><pre>@proposal.Value</pre></li>
+            }
+        </ul>
+    </div>
+}
+
+@if (Model.Step >= 3 && Model.Result != null)
+{
+    <button type="button" class="collapsible">📊 Vendor Scoring</button>
+    <div class="content">
+        <pre>@Model.Result.ScoringSummary</pre>
+    </div>
+}
+
+@if (Model.Step >= 4 && Model.Result != null)
+{
+    <button type="button" class="collapsible">🏆 Selected Vendor</button>
+    <div class="content">
+        <div class="alert alert-success">
+            <p>
+                🏆 Selected Vendor: @Html.Raw(Model.Result.SelectedVendor)<br />
+                📌 Winning Criteria: <span class="text-info">@Model.Result.WinningCriteria</span>
+            </p>
+            @* ✅ <strong>@Model.Result.SelectedVendor</strong> selected based on scoring criteria. *@
+        </div>
+    </div>
+}
+
+@if (Model.Step >= 5 && Model.Result != null)
+{
+    <button type="button" class="collapsible">📧 Email Circulation</button>
+    <div class="content">
+        <pre>@Model.Result.EmailBody</pre>
+    </div>
+}
+
+<script>
+    const openSections = new Set();
+
+    function attachCollapsibles() {
+        document.querySelectorAll(".collapsible").forEach(function (btn, index) {
+            const sectionId = "section-" + index;
+
+            btn.setAttribute("data-id", sectionId);
+            const content = btn.nextElementSibling;
+            content.setAttribute("data-id", sectionId);
+
+            if (openSections.has(sectionId)) {
+                btn.classList.add("active");
+                content.style.display = "block";
+            }
+
+            btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                const id = this.getAttribute("data-id");
+                const content = this.nextElementSibling;
+
+                if (content.style.display === "block") {
+                    content.style.display = "none";
+                    this.classList.remove("active");
+                    openSections.delete(id);
+                } else {
+                    content.style.display = "block";
+                    this.classList.add("active");
+                    openSections.add(id);
+                }
+            });
+        });
+    }
+
+    // Reattach collapsibles after AJAX update
+    document.addEventListener("DOMContentLoaded", attachCollapsibles);
+</script>

@@ -1,0 +1,32 @@
+﻿@model List<string>
+@{
+    ViewData["Title"] = "Vendor Proposals";
+    var item = ViewBag.Item as string;
+}
+
+<h2>Vendor Proposals for: @item</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Vendor</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var proposal in Model)
+        {
+            var lines = proposal.Split('\n');
+            <tr>
+                <td>@lines[0].Replace("Vendor: ", "")</td>
+                <td>
+                    @foreach (var line in lines.Skip(1))
+                    {
+                        <div>@line</div>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/Procurement/Index" class="btn btn-primary mt-3">Back</a>

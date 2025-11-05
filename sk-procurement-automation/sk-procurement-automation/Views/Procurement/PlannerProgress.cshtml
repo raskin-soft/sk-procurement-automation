@@ -1,0 +1,34 @@
+﻿@model sk_procurement_automation.Models.PlannerResult
+
+<h2>Vendor Selection Planner</h2>
+<h4>Item: @Model.Item</h4>
+
+<div class="mb-4">
+    <h5>Step 1: Vendor Proposals</h5>
+    <ul>
+        @foreach (var proposal in Model.Proposals)
+        {
+            <li><strong>@proposal.Key</strong><br /><pre>@proposal.Value</pre></li>
+        }
+    </ul>
+</div>
+
+<div class="mb-4">
+    <h5>Step 2: Vendor Scoring</h5>
+    <pre>@Model.ScoringSummary</pre>
+</div>
+
+<div class="mb-4">
+    <h5>Step 3: Selected Vendor</h5>
+    <div class="alert alert-success">
+        ✅ <strong>@Model.SelectedVendor</strong> selected based on scoring criteria.
+    </div>
+</div>
+
+<div class="mb-4">
+    <h5>Step 4: Email Notification</h5>
+    <pre>@Model.EmailBody</pre>
+    <div class="alert alert-info">📧 Email sent to procurement team.</div>
+</div>
+
+<a href="/Procurement/Index" class="btn btn-primary mt-3">Back</a>

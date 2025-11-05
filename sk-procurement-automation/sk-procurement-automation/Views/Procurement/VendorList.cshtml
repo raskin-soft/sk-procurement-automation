@@ -1,0 +1,17 @@
+﻿@model string
+@{
+    ViewData["Title"] = "Vendor Directory";
+    var vendors = Model.Split("\n\n");
+}
+
+<h2>Vendor Directory</h2>
+@foreach (var vendor in vendors)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <pre>@vendor</pre>
+        </div>
+    </div>
+}
+
+<a href="/Procurement/Index" class="btn btn-primary mt-3">Back</a>

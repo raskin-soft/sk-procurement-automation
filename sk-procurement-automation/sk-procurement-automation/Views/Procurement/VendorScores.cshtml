@@ -1,0 +1,32 @@
+﻿@model string
+@{
+    ViewData["Title"] = "Vendor Scoring";
+    var vendors = Model.Split("\n\n");
+}
+
+<h2>Vendor Scoring Results</h2>
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Vendor</th>
+            <th>Score & Justification</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var vendor in vendors)
+        {
+            var lines = vendor.Split('\n');
+            <tr>
+                <td>@lines[0]</td>
+                <td>
+                    @foreach (var line in lines.Skip(1))
+                    {
+                        <div>@line</div>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/Procurement/Index" class="btn btn-primary mt-3">Back</a>
